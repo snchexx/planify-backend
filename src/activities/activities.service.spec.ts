@@ -250,6 +250,35 @@ describe('ActivitiesService', () => {
     expect(result.recordatorioMinutosAntes).toBe(ReminderOffset.MINUTES_60);
   });
 
+  it('persists activity completion without changing its reminders', async () => {
+    const activity = {
+      idActividad: 30,
+      nombreActividad: 'Preparar examen',
+      descripcion: '',
+      fechaActividad: '2026-11-12',
+      horaActividad: '14:30',
+      categoria: 'Estudio',
+      prioridad: ActivityPriority.MEDIUM,
+      recordatorioHabilitado: true,
+      recordatorioMinutosAntes: ReminderOffset.MINUTES_15,
+      completada: false,
+      usuario: { id: user.id },
+    };
+    queryBuilder.getOne.mockResolvedValue(activity);
+
+    const result = await service.update(
+      activity.idActividad,
+      { completada: true },
+      user,
+    );
+
+    expect(transactionManager.save).toHaveBeenCalledWith(
+      expect.objectContaining({ completada: true }),
+    );
+    expect(transactionManager.delete).not.toHaveBeenCalled();
+    expect(result.completada).toBe(true);
+  });
+
   it('removes pending reminders when notifications are disabled', async () => {
     const activity = {
       idActividad: 27,

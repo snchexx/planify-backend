@@ -84,6 +84,11 @@ export class UpdateActivityDto {
   @IsIn(REMINDER_OFFSET_VALUES)
   recordatorioMinutosAntes?: ReminderOffset;
 
+  @ApiPropertyOptional({ example: true })
+  @ValidateIf((_object, value) => value !== undefined)
+  @IsBoolean()
+  completada?: boolean;
+
   @ApiPropertyOptional({
     description: 'Usuario asignado. Solo admin puede establecerlo.',
     example: 12,

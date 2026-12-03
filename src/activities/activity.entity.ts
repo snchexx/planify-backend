@@ -48,6 +48,9 @@ export class Activity {
   })
   recordatorioMinutosAntes: ReminderOffset | null;
 
+  @Column({ name: 'completada', type: 'boolean', default: false })
+  completada: boolean;
+
   @ManyToOne(() => User, { nullable: false, onDelete: 'RESTRICT' })
   @JoinColumn({ name: 'id_usuario', referencedColumnName: 'id' })
   usuario: User;

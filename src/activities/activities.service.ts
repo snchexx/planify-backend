@@ -54,6 +54,7 @@ export class ActivitiesService {
       prioridad: dto.prioridad ?? null,
       recordatorioHabilitado: dto.recordatorioHabilitado ?? null,
       recordatorioMinutosAntes: dto.recordatorioMinutosAntes ?? null,
+      completada: false,
       usuario: user,
       recordatorios: reminderDateTime ? [reminderDateTime] : [],
     });
@@ -108,6 +109,7 @@ export class ActivitiesService {
       activity.horaActividad = dto.horaActividad;
     if (dto.categoria !== undefined) activity.categoria = dto.categoria;
     if (dto.prioridad !== undefined) activity.prioridad = dto.prioridad;
+    if (dto.completada !== undefined) activity.completada = dto.completada;
     if (
       dto.recordatorioHabilitado !== undefined ||
       dto.recordatorioMinutosAntes !== undefined
@@ -224,6 +226,7 @@ export class ActivitiesService {
       prioridad: activity.prioridad ?? null,
       recordatorioHabilitado: activity.recordatorioHabilitado ?? null,
       recordatorioMinutosAntes: activity.recordatorioMinutosAntes ?? null,
+      completada: activity.completada ?? false,
       idUsuario: userId,
     };
   }

@@ -30,6 +30,9 @@ export class ActivityResponseDto {
   @ApiProperty({ enum: ReminderOffset, nullable: true })
   recordatorioMinutosAntes: ReminderOffset | null;
 
+  @ApiProperty({ example: false })
+  completada: boolean;
+
   @ApiProperty({ example: 12 })
   idUsuario: number;
 }
